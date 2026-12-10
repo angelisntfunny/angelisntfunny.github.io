@@ -1,0 +1,28 @@
+---
+import Navbar from "../components/Navbar.astro";
+import PageLayout from "../layouts/PageLayout.astro";
+---
+
+<PageLayout
+    title="home | angel's blog"
+    description="awesome amazing blog where cool person talks about their feelings"
+>
+    <Navbar />
+    <center>
+        <h1>hi!</h1>
+        <p>my name is angel (she/her)</p>
+        <p>
+            i like <a href="https://github.com/angelisntfunny">programming</a>,
+            but in my free time i also like writing and drawing! i'm also into
+            open source software, political sciences, and compiler theory.
+        </p>
+    </center>
+</PageLayout>
+
+<style>
+    p {
+        max-width: 300px;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+    }
+</style>
