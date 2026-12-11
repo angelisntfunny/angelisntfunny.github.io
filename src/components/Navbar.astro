@@ -26,8 +26,11 @@ import logo from "../assets/pfp.jpg";
     ];
 
     //https://stackoverflow.com/a/4550514
-    link.href =
-        readingMaterials[Math.floor(Math.random() * readingMaterials.length)];
+    if (link)
+        link.href =
+            readingMaterials[
+                Math.floor(Math.random() * readingMaterials.length)
+            ];
 </script>
 
 <style>

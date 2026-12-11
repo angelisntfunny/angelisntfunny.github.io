@@ -1,9 +1,51 @@
 ---
-import PageLayout from 'PageLayout.astro'
+import PageLayout from "./PageLayout.astro";
 import type { CollectionEntry } from "astro:content";
 type Props = CollectionEntry<"blog">["data"];
-
-const { title, description, pubDate, heroImage, heroAlt }
+import { Image } from "astro:assets";
+import FormattedDate from "../components/FormattedDate.astro";
+import Navbar from "../components/Navbar.astro";
+const { title, description, pubDate, heroImage, heroAlt } = Astro.props;
 ---
 
-<PageLayout></PageLayout>
+<PageLayout title={title} description={description}>
+    <Navbar />
+    <main>
+        <center>
+            <div class="hero-image">
+                {heroImage && (
+                    <Image width={1020} height={510} src={heroImage} alt="" />
+                )}
+            </div>
+            <div class="prose">
+                <div class="title">
+                    <div class="date">
+                        <FormattedDate date={pubDate} />
+                    </div>
+                    <h1>{title}</h1>
+                    <hr />
+                </div>
+                <slot />
+            </div>
+        </center>
+    </main>
+</PageLayout>
+
+<style>
+    h1,
+    time {
+        text-align: center;
+        justify-content: center;
+    }
+
+    center {
+        max-width: 50%;
+        justify-content: left;
+        text-align: left;
+    }
+
+    main {
+        display: flex;
+        justify-content: center;
+    }
+</style>
